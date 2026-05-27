@@ -1,0 +1,103 @@
+--- /Users/praneethreddy/Downloads/Asset_Management/frontend/src/pages/custodian/CustodianDashboard.jsx
++++ /Users/praneethreddy/Downloads/Asset_Management/frontend/src/pages/custodian/CustodianDashboard.jsx
+@@ -8,2 +8,3 @@
+ import * as transferApi from '../../api/transferApi';
++import * as certificateApi from '../../api/certificateApi';
+ import StatusBadge from '../../components/StatusBadge';
+@@ -36,3 +37,3 @@
+   const [targetCustodianId, setTargetCustodianId] = useState('');
+-  const [activeTab, setActiveTab] = useState('assets'); // 'assets' | 'transfers'
++  const [activeTab, setActiveTab] = useState('assets'); // 'assets' | 'transfers' | 'certificates'
+ 
+@@ -53,2 +54,7 @@
+ 
++  const { data: myCertificates, isLoading: isCertsLoading, refetch: refetchCerts } = useQuery({
++    queryKey: ['my-certificates', user.userId],
++    queryFn: () => certificateApi.getCustodianRequests(user.userId).then(r => r.data).catch(() => []),
++  });
++
+   const { data: custodians } = useQuery({
+@@ -133,2 +139,3 @@
+   const pendingTransfers = myTransferRequests?.filter(r => r.status === 'PENDING').length || 0;
++  const pendingCerts = myCertificates?.filter(r => r.status === 'PENDING').length || 0;
+ 
+@@ -175,2 +182,3 @@
+           { key: 'transfers', label: `🔄 Transfer Requests${pendingTransfers > 0 ? ` (${pendingTransfers})` : ''}` },
++          { key: 'certificates', label: `📜 Certificates${pendingCerts > 0 ? ` (${pendingCerts})` : ''}` },
+         ].map(tab => (
+@@ -351,2 +359,57 @@
+ 
++      {/* ── CERTIFICATES TAB ── */}
++      {activeTab === 'certificates' && (
++        <div className="glass-card">
++          <h3 style={{ margin: 0, fontSize: 17, fontWeight: 600, marginBottom: 20 }}>Inventory Certificates</h3>
++          {isCertsLoading ? (
++            <p className="loading-pulse" style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>Loading certificates...</p>
++          ) : !myCertificates?.length ? (
++            <div className="empty-state">
++              <div className="empty-icon">📜</div>
++              <h3>No certificate requests</h3>
++              <p style={{ fontSize: 14 }}>When the admin requests an inventory certificate, it will appear here.</p>
++            </div>
++          ) : (
++            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
++              {myCertificates.map(cert => (
++                <div key={cert.id} style={{
++                  background: 'var(--bg-primary)', border: '1px solid var(--border-glass)',
++                  borderRadius: 12, padding: '16px 20px',
++                }}>
++                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
++                    <div>
++                      <h4 style={{ margin: '0 0 4px' }}>Certificate Request #{cert.id}</h4>
++                      <p style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)' }}>
++                        Requested on: {new Date(cert.createdAt).toLocaleDateString()}
++                      </p>
++                    </div>
++                    <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
++                      <span style={{ fontSize: 13, fontWeight: 600, color: cert.status === 'SUBMITTED' ? 'var(--secondary)' : 'var(--accent)' }}>
++                        {cert.status}
++                      </span>
++                      <button
++                        className="btn btn-ghost btn-sm"
++                        onClick={async () => {
++                          try {
++                            const res = await certificateApi.previewCertificate(cert.id);
++                            const url = window.URL.createObjectURL(new Blob([res.data]));
++                            const link = document.createElement('a');
++                            link.href = url;
++                            link.download = `Certificate_${cert.id}.pdf`;
++                            link.click();
++                            window.URL.revokeObjectURL(url);
++                          } catch (e) {
++                            alert('Failed to preview PDF');
++                          }
++                        }}
++                      >
++                        Preview PDF
++                      </button>
++                      {cert.status !== 'SUBMITTED' && (
++                        <button
++                          className="btn btn-primary btn-sm"
++                          onClick={async () => {
++                            const sigUrl = prompt('Enter signature image URL (or leave blank to sign manually later):', '');
++                            if (sigUrl !== null) {
++                              await certificateApi.signCertificate(cert.id, sigUrl);
++                              await certificateApi.submitCertificate(cert.id);
++                              refetchCerts();
++                              alert('Certificate submitted!');
++                            }
++                          }}
++                        >
++                          Sign & Submit
++                        </button>
++                      )}
++                    </div>
++                  </div>
++                </div>
++              ))}
++            </div>
++          )}
++        </div>
++      )}
++
+       {/* ── Transfer Modal ── */}

@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://<YOUR_DB_HOST>/<YOUR_DB_NAME>?user=<YOUR_DB_USER>&password=<YOUR_DB_PASSWORD>&sslmode=require
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+# JWT Configuration
+jwt:
+  secret: <GENERATE_A_STRONG_SECRET_KEY>
+  expiration: 86400000  # 24 hours in milliseconds
+
+# Cloudinary Configuration
+cloudinary:
+  cloud-name: <YOUR_CLOUD_NAME>
+  api-key: <YOUR_API_KEY>
+  api-secret: <YOUR_API_SECRET>

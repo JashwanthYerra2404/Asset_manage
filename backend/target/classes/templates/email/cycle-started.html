@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6f9; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f9; padding:40px 0;">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+                <!-- Header -->
+                <tr>
+                    <td style="background:linear-gradient(135deg,#1a73e8,#4285f4); padding:32px 40px;">
+                        <h1 style="margin:0; color:#ffffff; font-size:22px; font-weight:600;">🔔 Verification Cycle Started</h1>
+                    </td>
+                </tr>
+                <!-- Body -->
+                <tr>
+                    <td style="padding:32px 40px;">
+                        <p style="margin:0 0 16px; color:#333; font-size:16px;">
+                            Hello <strong th:text="${recipientName}">Verifier</strong>,
+                        </p>
+                        <p style="margin:0 0 24px; color:#555; font-size:15px; line-height:1.6;">
+                            A new verification cycle has been started and you have been assigned as a verifier. Please review and verify the assigned assets at your earliest convenience.
+                        </p>
+
+                        <!-- Info Card -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4ff; border-radius:8px; border-left:4px solid #1a73e8;">
+                            <tr>
+                                <td style="padding:20px 24px;">
+                                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td style="padding:4px 0; color:#666; font-size:14px; width:130px;">Cycle Name:</td>
+                                            <td style="padding:4px 0; color:#333; font-size:14px; font-weight:600;" th:text="${cycleName}">—</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:4px 0; color:#666; font-size:14px;">Department:</td>
+                                            <td style="padding:4px 0; color:#333; font-size:14px; font-weight:600;" th:text="${department}">—</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:4px 0; color:#666; font-size:14px;">Start Date:</td>
+                                            <td style="padding:4px 0; color:#333; font-size:14px; font-weight:600;" th:text="${startDate}">—</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:4px 0; color:#666; font-size:14px;">Total Assets:</td>
+                                            <td style="padding:4px 0; color:#333; font-size:14px; font-weight:600;" th:text="${totalItems}">—</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin:24px 0 0; color:#555; font-size:14px; line-height:1.6;">
+                            Please log in to the Asset Verification portal to view your assigned tasks and begin the verification process.
+                        </p>
+                    </td>
+                </tr>
+                <!-- Footer -->
+                <tr>
+                    <td style="background:#f9fafb; padding:20px 40px; border-top:1px solid #e8ecf0;">
+                        <p style="margin:0; color:#999; font-size:12px; text-align:center;">
+                            This is an automated notification from the Asset Verification Management System.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

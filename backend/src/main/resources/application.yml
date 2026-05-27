@@ -1,0 +1,72 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-flat-tooth-amnsvdnc.c-5.us-east-1.aws.neon.tech/neondb?user=neondb_owner&password=npg_DlnAQhO80VeH&sslmode=require&channelBinding=require
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # --- Mail (Gmail SMTP) ---
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: jashwanthyerra2404@gmail.com
+    password: qrjo aile ntxh qlxt
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  # --- Redis ---
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # --- Thymeleaf (email templates) ---
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: false
+
+server:
+  port: 8080
+
+# JWT Configuration
+jwt:
+  secret: asset-verification-jwt-secret-key-2024-change-in-production
+  expiration: 86400000  # 24 hours in milliseconds
+
+# Cloudinary Configuration
+cloudinary:
+  cloud-name: dj6b6qfmm
+  api-key: 237942866852756
+  api-secret: 7z1e9LYPpYHJuC3_jX0nc0rPHws
+
+# Redisson Configuration
+spring.redis.redisson:
+  config: |
+    singleServerConfig:
+      address: "redis://localhost:6379"
+
+# Notification Queue Settings
+notification:
+  from-address: jashwanthyerra2404@gmail.com
+  queue-name: email:queue
+  dlq-name: email:dlq
+  max-retries: 3
+  worker-poll-seconds: 2
